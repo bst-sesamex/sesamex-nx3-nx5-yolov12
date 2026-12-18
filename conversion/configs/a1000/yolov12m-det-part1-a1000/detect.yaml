@@ -1,0 +1,36 @@
+# BSTNNX 8.3.1 compile config for model/a1000/yolov12m-det-part1-a1000/
+# Run from conversion/:  bstnnx_run --config configs/a1000/yolov12m-det-part1-a1000/detect.yaml
+# yolov12m-det-part1 for A1000B0 (BSTNNX 8.3.1) -> model/a1000/yolov12m-det-part1-a1000/
+# Two-stage split: the whole model exceeds the 256-DAG limit of one compiled graph.
+# ONNX: export_onnx_yolo.py --weights yolo12m.pt --out yolov12m-det.onnx, then
+#   split_yolo_onnx.py --onnx yolov12m-det.onnx --out-dir assets/  (cut after layer 8: part1 = backbone
+#   with outputs p3/p4/p5, part2 = neck + head); move the parts to assets/yolov12m-det-part1|2/.
+# Calibration: the 100 COCO images of the single-stage models (prep_calib_images.py --task det).
+# Quantization: accuracy_level 2 + per-channel weights + int16 priority (DSP/EDP/GEMM).
+model_path: ./assets/yolov12m-det-part1/yolov12m-det-part1.onnx
+model_name: yolov12m-det-part1
+result_dir: ./output/yolov12m-det-part1
+device_engine: A1000B0
+logging_level: INFO
+Quant:
+  inputs:
+  - name: images
+    data_reader_method: image_folder_data_reader
+    input_data_set_path: ./calibration_images/yolov12m-det-part1
+    image_process_config:
+      source_image_format: BGR
+      target_image_format: RGB
+      mean: [0.0, 0.0, 0.0]
+      scale: [0.00390625, 0.00390625, 0.00390625]
+  size_limit: 100
+  accuracy_level: 2
+  quantization_method: weight_perchannel
+  DSP_int16_priority: true
+  EDP_int16_priority: true
+  GEMM_int16_priority: true
+Backend:
+  net_batch_size: 1
+  partition:
+    partition_method: partition_greedy
+  emulation:
+    profiling_mode: 2

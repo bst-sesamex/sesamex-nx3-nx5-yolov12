@@ -1,0 +1,890 @@
+# Model index of this branch: task -> model -> chip -> package directories, with per-file SHA256.
+# Used by tools/zoo.py (list / verify / smoke / bench / chain).
+schema_version: 1
+repo: sesamex-nx3-nx5-yolov12
+platform_group: nx3-nx5
+branch: bstnnx-8.3.1
+bstnnx:
+  version: 8.3.1
+  comp_version: 8.3.1-de1720ad
+runtime:
+  a1000:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.1.5
+    pybsnn: 0.2.0+0.13.0
+    os: 2.1.0_20261117-001338_371859
+  c1200:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.2.3
+    pybsnn: 0.2.0+0.13.0
+    os: V2.1.1_20261210-224245_391612
+license:
+  code: MIT
+  third_party:
+  - component: Model code
+    source: sunsmarterjie/yolov12
+    url: https://github.com/sunsmarterjie/yolov12
+    license: AGPL-3.0
+  - component: Weights
+    source: Ultralytics release v8.3.0
+    url: https://github.com/ultralytics/assets/releases/tag/v8.3.0
+    license: AGPL-3.0
+  - component: Training data
+    source: COCO (annotations CC BY 4.0; images remain with their owners)
+    url: https://cocodataset.org/#termsofuse
+    license: CC BY 4.0 (annotations)
+conversion_inputs:
+  included:
+  - path: conversion/assets/yolov12l-det-part1/yolo12l.pt
+    size: 53699086
+    sha256: 0babd8dc8f775bb64bb052debdff3d8b9e9b57efa9d7bfa11c84bb82c3fec336
+  - path: conversion/assets/yolov12l-det-part1/yolov12l-det-part1.onnx
+    size: 32681334
+    sha256: 7e1f6c8d30da9703e8ed31de89578342d22a68bee01866e583ac43885e777391
+  - path: conversion/assets/yolov12l-det-part2/yolov12l-det-part2.onnx
+    size: 26534462
+    sha256: ba71326afb159a6b1efb255aca3cb047b386226109fe2603192653e0623a8660
+  - path: conversion/assets/yolov12l-det-part3/yolov12l-det-part3.onnx
+    size: 46635248
+    sha256: 9cc8f964c675cdf4bdb5e17adc799c3c654016b0995029593b59e6577a2dcfc6
+  - path: conversion/assets/yolov12m-det-part1/yolo12m.pt
+    size: 40904955
+    sha256: 4c6d179786eddf6134ee469ae2f4ce04cbe4e9d1a47d6b669d9cd6b9c6c513d8
+  - path: conversion/assets/yolov12m-det-part1/yolov12m-det-part1.onnx
+    size: 45292496
+    sha256: 6669b568edd313bde2810d3adb8fec5294836fc7f142a870076b0fbe91c6e03b
+  - path: conversion/assets/yolov12m-det-part2/yolov12m-det-part2.onnx
+    size: 35518438
+    sha256: bd3af045f0d8a7d28e2216983d32c6f6b54e64be176f10a14577d25759ad21ba
+  - path: conversion/assets/yolov12n-det/yolo12n-bst-relu6.onnx
+    size: 10533871
+    sha256: 37b765b16b0b4a9893f7a5f8db26646a77282409ae418daef0ad62c959331702
+  - path: conversion/assets/yolov12s-det/yolo12s.pt
+    size: 19006455
+    sha256: e915c2c4286e3f6f8610ef106fa3f94a7b8c19b30eccede5887e22c33ef75f58
+  - path: conversion/assets/yolov12s-det/yolov12s-det.onnx
+    size: 37215571
+    sha256: f0c1d72ce6efa2cf8f6aca96751f95d4dd5bfd4ae72486893ee4d8ad291f321f
+  - path: conversion/assets/yolov12x-det-part1/yolov12x-det-part1.onnx
+    size: 73032864
+    sha256: a167f4d6d205ddb05db442d6484d2b3a4450a510d98b30b62b132843839d8072
+  - path: conversion/assets/yolov12x-det-part2/yolov12x-det-part2.onnx
+    size: 59257694
+    sha256: fcbbe46e2cbaab398110faabb00af96ccca49771c407729714495f128df6128a
+  - path: conversion/assets/yolov12x-det-part3/yolov12x-det-part3.onnx
+    size: 104500474
+    sha256: fc97cad4ae3d1151c36e39992e67fb5292d0ea576e9796f1d41a1a3ed388c880
+  not_included:
+  - path: conversion/assets/yolov12n-det/yolov12n-bst-relu6.pt
+    size: 5560168
+tasks:
+  detect:
+  - yolov12l-det
+  - yolov12m-det
+  - yolov12n-det
+  - yolov12s-det
+  - yolov12x-det
+models:
+  yolov12l-det:
+    task: detect
+    chips:
+      a1000:
+        parts:
+        - package: yolov12l-det-part1-a1000
+          stage: part1
+          path: model/a1000/yolov12l-det-part1-a1000
+          config: conversion/configs/a1000/yolov12l-det-part1-a1000/detect.yaml
+          benchmark: benchmarks/a1000/yolov12l-det-part1-a1000/detect.md
+          model_uid: 1629091980
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 2
+          size: 10794812
+          files:
+            weights.bin: 699db466b3e287fc502722dfd8c996bfb8ad3e81fbad8a84ffe64ceb3b065252
+            yolov12l-det-part1.ModelGraph.bin: b9506dd488071de4091e29d6d3c8728e0d4d1d7d17d167fedee214f81285d280
+            yolov12l-det-part1.ModelGraph.bin.txt: 11cf8a65b720635fd916910d5f697393cb56a6085060c3b3249eb6b5807419d8
+            yolov12l-det-part1.meta: a91d2e2a7d449e049350ad87fe793ef366ba85d06dccc42788c4347e717c7aef
+            yolov12l-det-part1.sdag.bin: e403a46aa9ca23a6ed51a297cd4f55549932e8121b7760f61e1970b31c31a225
+          board_status: supported
+        - package: yolov12l-det-part2-a1000
+          stage: part2
+          path: model/a1000/yolov12l-det-part2-a1000
+          config: conversion/configs/a1000/yolov12l-det-part2-a1000/detect.yaml
+          benchmark: benchmarks/a1000/yolov12l-det-part2-a1000/detect.md
+          model_uid: 2356469120
+          inputs:
+          - name: p4
+            shape:
+            - 1
+            - 512
+            - 40
+            - 40
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 40
+            - 40
+            - 1
+          n_outputs: 1
+          size: 8978664
+          files:
+            weights.bin: de11f96e662242dd5744a036f42fd173e47d1ae49e8e0f0d4ae506b9a47a7516
+            yolov12l-det-part2.ModelGraph.bin: 178f2d677844689601bfc788a324668e8e1e3232c2761dc73043223b6a66a9d6
+            yolov12l-det-part2.ModelGraph.bin.txt: 3818d486976de7e87cf0262fcff7259109b130aa362fef5a61d24c81dd37358e
+            yolov12l-det-part2.meta: 8cc424d4f0700b60f7674ae6fa3d08a7cda1e1c8d4b763070ecdfd27a259ff32
+            yolov12l-det-part2.sdag.bin: e35e07774c9623c727b476374a0929fb0ccafa81e928faba2620f15725de398d
+          board_status: supported
+        - package: yolov12l-det-part3-a1000
+          stage: part3
+          path: model/a1000/yolov12l-det-part3-a1000
+          config: conversion/configs/a1000/yolov12l-det-part3-a1000/detect.yaml
+          benchmark: benchmarks/a1000/yolov12l-det-part3-a1000/detect.md
+          model_uid: 4047666883
+          inputs:
+          - name: p5
+            shape:
+            - 1
+            - 512
+            - 20
+            - 20
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 20
+            - 20
+            - 1
+          - name: p4
+            shape:
+            - 1
+            - 512
+            - 40
+            - 40
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 40
+            - 40
+            - 1
+          - name: p3
+            shape:
+            - 1
+            - 512
+            - 80
+            - 80
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 80
+            - 80
+            - 1
+          n_outputs: 3
+          size: 12265239
+          files:
+            weights.bin: d6c0a4b9960d4c5094aac8fe426d55cc3551aa00ac2e524bf56eef214aa3ac30
+            yolov12l-det-part3.ModelGraph.bin: e4e36620747de4f2ee393b08f8b7ebc71e84b09bd890d4c0888ab3f1905f60b3
+            yolov12l-det-part3.ModelGraph.bin.txt: 13ce864363010097e34dbcac8d4cc229a9c86a11808edf5ae08d8e02097632e0
+            yolov12l-det-part3.meta: 4ce7ba3f03923a5282891480daf5c8ac224399d100163765f3a454e358c41316
+            yolov12l-det-part3.sdag.bin: a351c658e68475e207bc22b8ea2a66b1e2d5b1e9add359b3f2107b803bcc1421
+          board_status: supported
+      c1200:
+        parts:
+        - package: yolov12l-det-part1-c1200
+          stage: part1
+          path: model/c1200/yolov12l-det-part1-c1200
+          config: conversion/configs/c1200/yolov12l-det-part1-c1200/detect.yaml
+          benchmark: benchmarks/c1200/yolov12l-det-part1-c1200/detect.md
+          model_uid: 2529367622
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 2
+          size: 10779706
+          files:
+            weights.bin: 4f0a7ac201d1456e7aafe7bc526271a1682f77b4363a61a4f48a44b3f59e695b
+            yolov12l-det-part1.ModelGraph.bin: b9506dd488071de4091e29d6d3c8728e0d4d1d7d17d167fedee214f81285d280
+            yolov12l-det-part1.ModelGraph.bin.txt: 11cf8a65b720635fd916910d5f697393cb56a6085060c3b3249eb6b5807419d8
+            yolov12l-det-part1.meta: 9e714f6432c5c0918511a228c1d0b90ad6b17ffa5efe35dda430dff5d3c5f3ed
+            yolov12l-det-part1.sdag.bin: 1acd7dc14051d9ac5a91c331fafbf3dc985f37f5b1db043eabb3f2add570e453
+          board_status: supported
+        - package: yolov12l-det-part2-c1200
+          stage: part2
+          path: model/c1200/yolov12l-det-part2-c1200
+          config: conversion/configs/c1200/yolov12l-det-part2-c1200/detect.yaml
+          benchmark: benchmarks/c1200/yolov12l-det-part2-c1200/detect.md
+          model_uid: 597784668
+          inputs:
+          - name: p4
+            shape:
+            - 1
+            - 512
+            - 40
+            - 40
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 40
+            - 40
+            - 1
+          n_outputs: 1
+          size: 8978661
+          files:
+            weights.bin: 2660a60b2aa4dcafce16bdace21faa3cd95641724e81d851da9cc64f9ccfe8d2
+            yolov12l-det-part2.ModelGraph.bin: 178f2d677844689601bfc788a324668e8e1e3232c2761dc73043223b6a66a9d6
+            yolov12l-det-part2.ModelGraph.bin.txt: 3818d486976de7e87cf0262fcff7259109b130aa362fef5a61d24c81dd37358e
+            yolov12l-det-part2.meta: 6df8ecdb94de67e06a343072bb4d1e2b251cac13d89d44db11fe97816515475d
+            yolov12l-det-part2.sdag.bin: 721a3f70470812c6e0032e800b04cdf648dfc84268c02e15c76b616930590e09
+          board_status: supported
+        - package: yolov12l-det-part3-c1200
+          stage: part3
+          path: model/c1200/yolov12l-det-part3-c1200
+          config: conversion/configs/c1200/yolov12l-det-part3-c1200/detect.yaml
+          benchmark: benchmarks/c1200/yolov12l-det-part3-c1200/detect.md
+          model_uid: 345712980
+          inputs:
+          - name: p5
+            shape:
+            - 1
+            - 512
+            - 20
+            - 20
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 20
+            - 20
+            - 1
+          - name: p4
+            shape:
+            - 1
+            - 512
+            - 40
+            - 40
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 40
+            - 40
+            - 1
+          - name: p3
+            shape:
+            - 1
+            - 512
+            - 80
+            - 80
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 80
+            - 80
+            - 1
+          n_outputs: 3
+          size: 12183059
+          files:
+            weights.bin: b6e66153c34de00dd0c44a96fde31dc091d5b2e90b21a6b3caf7afa8a6ceb72d
+            yolov12l-det-part3.ModelGraph.bin: e4e36620747de4f2ee393b08f8b7ebc71e84b09bd890d4c0888ab3f1905f60b3
+            yolov12l-det-part3.ModelGraph.bin.txt: 13ce864363010097e34dbcac8d4cc229a9c86a11808edf5ae08d8e02097632e0
+            yolov12l-det-part3.meta: d50e0658d539aa618f7b651915a2e5e481aaa0d92f7686f1c42ce4eb0765440e
+            yolov12l-det-part3.sdag.bin: d6fc9a0818ab73358de3cedc6932761126a35e931705ff597b950a5553a3a696
+          board_status: supported
+  yolov12m-det:
+    task: detect
+    chips:
+      a1000:
+        parts:
+        - package: yolov12m-det-part1-a1000
+          stage: part1
+          path: model/a1000/yolov12m-det-part1-a1000
+          config: conversion/configs/a1000/yolov12m-det-part1-a1000/detect.yaml
+          benchmark: benchmarks/a1000/yolov12m-det-part1-a1000/detect.md
+          model_uid: 3172493599
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 3
+          size: 13950712
+          files:
+            weights.bin: 04403b75430e0c9883634ba4696602a41dfeb7b797d0b1d84a2be5958f4583bd
+            yolov12m-det-part1.ModelGraph.bin: b48c36a907359fde34535c6bc4557d7358ea4626cea2ba469e88134444f43840
+            yolov12m-det-part1.ModelGraph.bin.txt: 42adf180eef330702bcef263733ccd86f8d9684ffc96b8d12533d11a760c11f3
+            yolov12m-det-part1.meta: 3971130f54179319176e49a8954957e353abce8aa0c54fbc303baeb47a6b013e
+            yolov12m-det-part1.sdag.bin: 3d263ce0c72c776581c633909d9a1f48124a19d2d9a0a1cf0d836258944df2ae
+          board_status: supported
+        - package: yolov12m-det-part2-a1000
+          stage: part2
+          path: model/a1000/yolov12m-det-part2-a1000
+          config: conversion/configs/a1000/yolov12m-det-part2-a1000/detect.yaml
+          benchmark: benchmarks/a1000/yolov12m-det-part2-a1000/detect.md
+          model_uid: 4107654370
+          inputs:
+          - name: p5
+            shape:
+            - 1
+            - 512
+            - 20
+            - 20
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 20
+            - 20
+            - 1
+          - name: p4
+            shape:
+            - 1
+            - 512
+            - 40
+            - 40
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 40
+            - 40
+            - 1
+          - name: p3
+            shape:
+            - 1
+            - 512
+            - 80
+            - 80
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 80
+            - 80
+            - 1
+          n_outputs: 3
+          size: 9390692
+          files:
+            weights.bin: 516506f6822687e2ee9f59470d3d351fe01965ef3fbc9202d4258fc174e9fbbf
+            yolov12m-det-part2.ModelGraph.bin: 1d3a52c41c00fc589a6353d6e0997194a44daaed542da141fda8c0b1db8631c6
+            yolov12m-det-part2.ModelGraph.bin.txt: e066ac0d2484e45fa1f9f890c75aaec3a0d408dc664244698c46c91d4bdd16a2
+            yolov12m-det-part2.meta: 80a012ed248140aaad950dacb08d43ec5df1d836e387f20436d3238249338403
+            yolov12m-det-part2.sdag.bin: d16800cc93463bc90129af502f38bbd35ce2163c3a846f1f3f9d81fa2946e805
+          board_status: supported
+      c1200:
+        parts:
+        - package: yolov12m-det-part1-c1200
+          stage: part1
+          path: model/c1200/yolov12m-det-part1-c1200
+          config: conversion/configs/c1200/yolov12m-det-part1-c1200/detect.yaml
+          benchmark: benchmarks/c1200/yolov12m-det-part1-c1200/detect.md
+          model_uid: 3397182818
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 3
+          size: 13792657
+          files:
+            weights.bin: 2f0539f619feb3718c98dbf00602de23dfd859ea45fa980fa4306489e3a8bbf8
+            yolov12m-det-part1.ModelGraph.bin: 9407ab85dc977a0643f803a54ba3eba493c814eee6266e212733705052b1d0b5
+            yolov12m-det-part1.ModelGraph.bin.txt: 5325653c3886bac78db3faf555132f79ffe7cd8ae1124adcf3529d78b4460cac
+            yolov12m-det-part1.meta: dee39f82dea09dd173156474efc86b0eed537afff9970eb633740ad2fd3f1e96
+            yolov12m-det-part1.sdag.bin: 147148dad559b87112a58b45c1f702d48a4a7eb6f567511be7e5bf37ec8dee97
+          board_status: supported
+        - package: yolov12m-det-part2-c1200
+          stage: part2
+          path: model/c1200/yolov12m-det-part2-c1200
+          config: conversion/configs/c1200/yolov12m-det-part2-c1200/detect.yaml
+          benchmark: benchmarks/c1200/yolov12m-det-part2-c1200/detect.md
+          model_uid: 2065405901
+          inputs:
+          - name: p5
+            shape:
+            - 1
+            - 512
+            - 20
+            - 20
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 20
+            - 20
+            - 1
+          - name: p4
+            shape:
+            - 1
+            - 512
+            - 40
+            - 40
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 40
+            - 40
+            - 1
+          - name: p3
+            shape:
+            - 1
+            - 512
+            - 80
+            - 80
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 512
+            - 80
+            - 80
+            - 1
+          n_outputs: 3
+          size: 9339233
+          files:
+            weights.bin: 9aaf8fc92c4320a9010b2b7efc7d251eb57b05c8282003d39d32dfc2a6b16220
+            yolov12m-det-part2.ModelGraph.bin: 1d3a52c41c00fc589a6353d6e0997194a44daaed542da141fda8c0b1db8631c6
+            yolov12m-det-part2.ModelGraph.bin.txt: e066ac0d2484e45fa1f9f890c75aaec3a0d408dc664244698c46c91d4bdd16a2
+            yolov12m-det-part2.meta: 093e97b438a3536c123add0ba7d5edc5f0da8fdc85d8ad3772ad292674883cc3
+            yolov12m-det-part2.sdag.bin: 0842c83d06871258220e0ada3c11f4351117e93046c445856fb4ea24d8c52a2b
+          board_status: supported
+  yolov12n-det:
+    task: detect
+    chips:
+      a1000:
+        parts:
+        - package: yolov12n-det-a1000
+          stage: null
+          path: model/a1000/yolov12n-det-a1000
+          config: conversion/configs/a1000/yolov12n-det-a1000/detect.yaml
+          benchmark: benchmarks/a1000/yolov12n-det-a1000/detect.md
+          model_uid: 2654047602
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 3
+          size: 3967657
+          files:
+            weights.bin: 3a08d34f95c6a4d6034c809115037bb5a765bb17595de9cc23a2ac0f522b6de7
+            yolov12n-det.ModelGraph.bin: 09a08e4f610cd66cb1a1f2cd597a33787f84ca4988b4a22a761ca36bd3be0148
+            yolov12n-det.ModelGraph.bin.txt: 54828354f56cbfeb750484352ce03f099d23cdab3f391557a905e2e37cc72e05
+            yolov12n-det.meta: 5da498d610bd89f5d638a2e0c13212b5d345a29f5a54fbc0e8fd0aaefd1bf6ff
+            yolov12n-det.sdag.bin: 4f7e19d2f3c3635de79aa99a562125ef61d0214b57dbf83a7e7604fa724be118
+          board_status: supported
+      c1200:
+        parts:
+        - package: yolov12n-det-c1200
+          stage: null
+          path: model/c1200/yolov12n-det-c1200
+          config: conversion/configs/c1200/yolov12n-det-c1200/detect.yaml
+          benchmark: benchmarks/c1200/yolov12n-det-c1200/detect.md
+          model_uid: 3148928604
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 3
+          size: 3966887
+          files:
+            weights.bin: 0379d08f987cb90f5b4762b09fca6b8490dc8479d46148c681c573aa2d9d2260
+            yolov12n-det.ModelGraph.bin: 09a08e4f610cd66cb1a1f2cd597a33787f84ca4988b4a22a761ca36bd3be0148
+            yolov12n-det.ModelGraph.bin.txt: 54828354f56cbfeb750484352ce03f099d23cdab3f391557a905e2e37cc72e05
+            yolov12n-det.meta: 18e94b3e1d82944f6f01a3418458db52147d1b01da62b6b343e1b25f33016aaa
+            yolov12n-det.sdag.bin: 0d6493e6dd7d89d4fecc2512457be40597d3dc16183859bebaa1d045584b7b6d
+          board_status: supported
+  yolov12s-det:
+    task: detect
+    chips:
+      a1000:
+        parts:
+        - package: yolov12s-det-a1000
+          stage: null
+          path: model/a1000/yolov12s-det-a1000
+          config: conversion/configs/a1000/yolov12s-det-a1000/detect.yaml
+          benchmark: benchmarks/a1000/yolov12s-det-a1000/detect.md
+          model_uid: 3494586176
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 3
+          size: 11569041
+          files:
+            weights.bin: 86308e89890c7ba1ec3663adf55a1c9dac53228aae04eeb5674e860504d7d2b0
+            yolov12s-det.ModelGraph.bin: 1e7a56134bade1129519f101a4b6a2fb19e8c0619407a6c675d11b6c420f291a
+            yolov12s-det.ModelGraph.bin.txt: 31024ab65375b44158ad9e44dc565ddcb9b43d62bdf1c0e571c71808125fb7f2
+            yolov12s-det.meta: 068e6a34a6fc23b822274b1a10f1cce4f179de4e494670c6887295940ddc6f25
+            yolov12s-det.sdag.bin: 3e6c4c3d83fdd04d7a33584bf391448c799fce637610a07ec660dddba5678752
+          board_status: supported
+      c1200:
+        parts:
+        - package: yolov12s-det-c1200
+          stage: null
+          path: model/c1200/yolov12s-det-c1200
+          config: conversion/configs/c1200/yolov12s-det-c1200/detect.yaml
+          benchmark: benchmarks/c1200/yolov12s-det-c1200/detect.md
+          model_uid: 3853308097
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 3
+          size: 11569039
+          files:
+            weights.bin: a50d88b8a2606e86d6e31b4a7eadb2078e583b848c2877e4de5f6d1193af81ff
+            yolov12s-det.ModelGraph.bin: 1e7a56134bade1129519f101a4b6a2fb19e8c0619407a6c675d11b6c420f291a
+            yolov12s-det.ModelGraph.bin.txt: 31024ab65375b44158ad9e44dc565ddcb9b43d62bdf1c0e571c71808125fb7f2
+            yolov12s-det.meta: da91082d2603380275a0597ff7c9ca65607d642adc301244db4c3042826bd4e8
+            yolov12s-det.sdag.bin: 71179bdf8693e2d8de1eead3c0dd403496a265b2622ba6ae82739c52513e634e
+          board_status: supported
+  yolov12x-det:
+    task: detect
+    chips:
+      a1000:
+        parts:
+        - package: yolov12x-det-part1-a1000
+          stage: part1
+          path: model/a1000/yolov12x-det-part1-a1000
+          config: conversion/configs/a1000/yolov12x-det-part1-a1000/detect.yaml
+          benchmark: benchmarks/a1000/yolov12x-det-part1-a1000/detect.md
+          model_uid: 373723355
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 2
+          size: 21839437
+          files:
+            weights.bin: efaa28b6157adf8aff2cf82fe78ac688aff803f24f1df2d82b56c28b5a58aa0e
+            yolov12x-det-part1.ModelGraph.bin: 50df1faff0dab8a87ab14a01f916e268c1f47d0e3bfccc9fbc74b49d9cd6c79d
+            yolov12x-det-part1.ModelGraph.bin.txt: cbf2377ecc2a05b7546cf65847c7ccd4dcd55b3bf377ddebfbe296b10b6c535a
+            yolov12x-det-part1.meta: 6175982a9a07fdfb35e1a2b98f92076b72dee496d972964597a11f00e4a17480
+            yolov12x-det-part1.sdag.bin: a01759b406f0b991ddac12e59a415ac92fce949c558a44aea75013396674608d
+          board_status: supported
+        - package: yolov12x-det-part2-a1000
+          stage: part2
+          path: model/a1000/yolov12x-det-part2-a1000
+          config: conversion/configs/a1000/yolov12x-det-part2-a1000/detect.yaml
+          benchmark: benchmarks/a1000/yolov12x-det-part2-a1000/detect.md
+          model_uid: 1175264500
+          inputs:
+          - name: p4
+            shape:
+            - 1
+            - 768
+            - 40
+            - 40
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 768
+            - 40
+            - 40
+            - 1
+          n_outputs: 1
+          size: 18004096
+          files:
+            weights.bin: d6e09803968b1a638c03d28542d0aa77b5eb02b611fcd4432f82bb61412e01bb
+            yolov12x-det-part2.ModelGraph.bin: 1e8ed2a217c54e2c541dd28f781789c61f99abae8dd3843c3b7632654bec7820
+            yolov12x-det-part2.ModelGraph.bin.txt: dd921b0a5b1c9daaa55946d059e8aba244c7d63042231f14d8ef7a8aa0b08206
+            yolov12x-det-part2.meta: a965d4a7d01e1b72389902a88cf465f61d7d8b17dd01237f6302806d47f1de43
+            yolov12x-det-part2.sdag.bin: 4a1e493ec4d7500fa3aa8db79e4f03edc48bdfb31df189ea29abf5235d0b9829
+          board_status: supported
+        - package: yolov12x-det-part3-a1000
+          stage: part3
+          path: model/a1000/yolov12x-det-part3-a1000
+          config: conversion/configs/a1000/yolov12x-det-part3-a1000/detect.yaml
+          benchmark: benchmarks/a1000/yolov12x-det-part3-a1000/detect.md
+          model_uid: 3429029365
+          inputs:
+          - name: p5
+            shape:
+            - 1
+            - 768
+            - 20
+            - 20
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 768
+            - 20
+            - 20
+            - 1
+          - name: p4
+            shape:
+            - 1
+            - 768
+            - 40
+            - 40
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 768
+            - 40
+            - 40
+            - 1
+          - name: p3
+            shape:
+            - 1
+            - 768
+            - 80
+            - 80
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 768
+            - 80
+            - 80
+            - 1
+          n_outputs: 3
+          size: 26927000
+          files:
+            weights.bin: e0a99346aa9b0f697b500d36bc14e10a3572c9f245e4b96d545eae007fe052ab
+            yolov12x-det-part3.ModelGraph.bin: e4e36620747de4f2ee393b08f8b7ebc71e84b09bd890d4c0888ab3f1905f60b3
+            yolov12x-det-part3.ModelGraph.bin.txt: 13ce864363010097e34dbcac8d4cc229a9c86a11808edf5ae08d8e02097632e0
+            yolov12x-det-part3.meta: 4b548018d7a36d3b9b2380a0b3be86ab8b6ede4b06651a6154d2661d9e92821e
+            yolov12x-det-part3.sdag.bin: 04d3ce2b033c9a2e38095d5da1a6e315ccab0f1c8f11543110e6a668728f2468
+          board_status: supported
+      c1200:
+        parts:
+        - package: yolov12x-det-part1-c1200
+          stage: part1
+          path: model/c1200/yolov12x-det-part1-c1200
+          config: conversion/configs/c1200/yolov12x-det-part1-c1200/detect.yaml
+          benchmark: benchmarks/c1200/yolov12x-det-part1-c1200/detect.md
+          model_uid: 3144793067
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 2
+          size: 21811020
+          files:
+            weights.bin: 0814b8b5e144e1e6d041d58a8aa664cdd5993ed86757e4182144e36c480f2f3b
+            yolov12x-det-part1.ModelGraph.bin: 50df1faff0dab8a87ab14a01f916e268c1f47d0e3bfccc9fbc74b49d9cd6c79d
+            yolov12x-det-part1.ModelGraph.bin.txt: cbf2377ecc2a05b7546cf65847c7ccd4dcd55b3bf377ddebfbe296b10b6c535a
+            yolov12x-det-part1.meta: 35a3f42a1955e35665da3ae5ba694a1ef668b785091e7596a1e8fed2097ab846
+            yolov12x-det-part1.sdag.bin: 08a561bf8fe1778405ecb09b4316d934577b80ab0d7442e63c1c197d311b3929
+          board_status: supported
+        - package: yolov12x-det-part2-c1200
+          stage: part2
+          path: model/c1200/yolov12x-det-part2-c1200
+          config: conversion/configs/c1200/yolov12x-det-part2-c1200/detect.yaml
+          benchmark: benchmarks/c1200/yolov12x-det-part2-c1200/detect.md
+          model_uid: 1614163066
+          inputs:
+          - name: p4
+            shape:
+            - 1
+            - 768
+            - 40
+            - 40
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 768
+            - 40
+            - 40
+            - 1
+          n_outputs: 1
+          size: 17999999
+          files:
+            weights.bin: d19ee0f58bea8b94713b006b7d101e5fdd93602661d3851f2848a90bef0011b5
+            yolov12x-det-part2.ModelGraph.bin: 1e8ed2a217c54e2c541dd28f781789c61f99abae8dd3843c3b7632654bec7820
+            yolov12x-det-part2.ModelGraph.bin.txt: dd921b0a5b1c9daaa55946d059e8aba244c7d63042231f14d8ef7a8aa0b08206
+            yolov12x-det-part2.meta: 77054bc0d5f8b12aa92538720ba8d2d86566c22532edcb69684d05e4077210d6
+            yolov12x-det-part2.sdag.bin: c7bf8ac287e30d9b6c82885c2a3549e6b149dd9d374417a647ff65d80a18c98e
+          board_status: supported
+        - package: yolov12x-det-part3-c1200
+          stage: part3
+          path: model/c1200/yolov12x-det-part3-c1200
+          config: conversion/configs/c1200/yolov12x-det-part3-c1200/detect.yaml
+          benchmark: benchmarks/c1200/yolov12x-det-part3-c1200/detect.md
+          model_uid: 2317833626
+          inputs:
+          - name: p5
+            shape:
+            - 1
+            - 768
+            - 20
+            - 20
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 768
+            - 20
+            - 20
+            - 1
+          - name: p4
+            shape:
+            - 1
+            - 768
+            - 40
+            - 40
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 768
+            - 40
+            - 40
+            - 1
+          - name: p3
+            shape:
+            - 1
+            - 768
+            - 80
+            - 80
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 768
+            - 80
+            - 80
+            - 1
+          n_outputs: 3
+          size: 26844821
+          files:
+            weights.bin: fb1a3ef540fff0e9177412c9d099c6ef317ff08743a76e162704232e1b8bd60a
+            yolov12x-det-part3.ModelGraph.bin: e4e36620747de4f2ee393b08f8b7ebc71e84b09bd890d4c0888ab3f1905f60b3
+            yolov12x-det-part3.ModelGraph.bin.txt: 13ce864363010097e34dbcac8d4cc229a9c86a11808edf5ae08d8e02097632e0
+            yolov12x-det-part3.meta: 63bebddda8ffb46eee2064bc4439f878f9bc801e046dbc22f561cd46fceeaeee
+            yolov12x-det-part3.sdag.bin: 12ec5c22a326eeb6093cfa748f6ce6fe38a8834bdc8dcd9ed6300447f5826f28
+          board_status: supported

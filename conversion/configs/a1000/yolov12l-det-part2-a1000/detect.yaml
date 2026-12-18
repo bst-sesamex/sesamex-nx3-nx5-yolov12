@@ -1,0 +1,26 @@
+# BSTNNX 8.3.1 compile config for model/a1000/yolov12l-det-part2-a1000/
+# Run from conversion/:  bstnnx_run --config configs/a1000/yolov12l-det-part2-a1000/detect.yaml
+# yolov12l-det-part2 for A1000B0 (BSTNNX 8.3.1) -> model/a1000/yolov12l-det-part2-a1000/
+# Calibration: pseudo-quantized p4 features produced by part1 on 100 COCO images.
+model_path: ./assets/yolov12l-det-part2/yolov12l-det-part2.onnx
+model_name: yolov12l-det-part2
+result_dir: ./output/yolov12l-det-part2
+device_engine: A1000B0
+logging_level: INFO
+Quant:
+  inputs:
+  - name: p4
+    data_reader_method: npy_folder_data_reader
+    input_data_set_path: ./calibration_images/yolov12l-det-part2/p4
+  size_limit: 100
+  accuracy_level: 2
+  quantization_method: weight_perchannel
+  DSP_int16_priority: false
+  EDP_int16_priority: false
+  GEMM_int16_priority: false
+Backend:
+  net_batch_size: 1
+  partition:
+    partition_method: partition_greedy
+  emulation:
+    profiling_mode: 2

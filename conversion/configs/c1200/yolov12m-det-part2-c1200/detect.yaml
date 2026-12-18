@@ -1,0 +1,39 @@
+# BSTNNX 8.3.1 compile config for model/c1200/yolov12m-det-part2-c1200/
+# Run from conversion/:  bstnnx_run --config configs/c1200/yolov12m-det-part2-c1200/detect.yaml
+# yolov12m-det-part2 for C1200 (BSTNNX 8.3.1) -> model/c1200/yolov12m-det-part2-c1200/
+# Calibration: make_part2_calib.py runs the float part1 ONNX on the part1 calibration PNGs and
+#   fake-quantizes p3/p4/p5 with the scale and INT8/INT16 dtype of the compiled yolov12m-det-part1-c1200
+#   package (.meta) -> calib_in/<input>/*.npy. Compile part1 first.
+# Keep the inputs in part2 ONNX input order: the compiler pairs data sets with inputs by position.
+# Quantization: accuracy_level 2 + per-channel weights + int16 priority (DSP/EDP/GEMM).
+model_path: ./assets/yolov12m-det-part2/yolov12m-det-part2.onnx
+model_name: yolov12m-det-part2
+result_dir: ./output/yolov12m-det-part2
+device_engine: C1200
+logging_level: INFO
+Quant:
+  inputs:
+  - name: p5
+    data_reader_method: npy_folder_data_reader
+    non_image_input: true
+    input_data_set_path: ./calib_in/p5
+  - name: p4
+    data_reader_method: npy_folder_data_reader
+    non_image_input: true
+    input_data_set_path: ./calib_in/p4
+  - name: p3
+    data_reader_method: npy_folder_data_reader
+    non_image_input: true
+    input_data_set_path: ./calib_in/p3
+  size_limit: 100
+  accuracy_level: 2
+  quantization_method: weight_perchannel
+  DSP_int16_priority: true
+  EDP_int16_priority: true
+  GEMM_int16_priority: true
+Backend:
+  net_batch_size: 1
+  partition:
+    partition_method: partition_greedy
+  emulation:
+    profiling_mode: 2

@@ -1,0 +1,32 @@
+# BSTNNX 8.3.1 compile config for model/a1000/yolov12x-det-part3-a1000/
+# Run from conversion/:  bstnnx_run --config configs/a1000/yolov12x-det-part3-a1000/detect.yaml
+# yolov12x-det-part3 for A1000B0 (BSTNNX 8.3.1) -> model/a1000/yolov12x-det-part3-a1000/
+# Calibration: pseudo-quantized p5 (from part2) and p4, p3 (from part1), ordered to match part3.onnx inputs.
+model_path: ./assets/yolov12x-det-part3/yolov12x-det-part3.onnx
+model_name: yolov12x-det-part3
+result_dir: ./output/yolov12x-det-part3
+device_engine: A1000B0
+logging_level: INFO
+Quant:
+  inputs:
+  - name: p5
+    data_reader_method: npy_folder_data_reader
+    input_data_set_path: ./calibration_images/yolov12x-det-part3/p5
+  - name: p4
+    data_reader_method: npy_folder_data_reader
+    input_data_set_path: ./calibration_images/yolov12x-det-part3/p4
+  - name: p3
+    data_reader_method: npy_folder_data_reader
+    input_data_set_path: ./calibration_images/yolov12x-det-part3/p3
+  size_limit: 100
+  accuracy_level: 2
+  quantization_method: weight_perchannel
+  DSP_int16_priority: true
+  EDP_int16_priority: true
+  GEMM_int16_priority: true
+Backend:
+  net_batch_size: 1
+  partition:
+    partition_method: partition_greedy
+  emulation:
+    profiling_mode: 2

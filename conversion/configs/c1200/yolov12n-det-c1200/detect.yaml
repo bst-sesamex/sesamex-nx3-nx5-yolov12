@@ -1,0 +1,37 @@
+# BSTNNX 8.3.1 compile config for model/c1200/yolov12n-det-c1200/
+# Run from conversion/:  bstnnx_run --config configs/c1200/yolov12n-det-c1200/detect.yaml
+# yolov12n-det for C1200 (BSTNNX 8.3.1) -> model/c1200/yolov12n-det-c1200/
+# ONNX: assets/yolov12n-det/yolo12n-bst-relu6.onnx (BST ReLU6 model, Git LFS), raw per-stride heads.
+# Calibration: 50 images, 640x640 BGR PNG from prep_calib_images.py --task det
+#   (calibration_list_coco.txt) in calibration_images/yolov12n-det/.
+# Quantization: minmax calibration, accuracy_level 1.
+# Board input is BGR planar uint8; the input stage converts to RGB and scales by 1/256.
+model_path: ./assets/yolov12n-det/yolo12n-bst-relu6.onnx
+model_name: yolov12n-det
+result_dir: ./output/yolov12n-det
+device_engine: C1200
+logging_level: INFO
+Quant:
+  inputs:
+  - name: images
+    data_reader_method: image_folder_data_reader
+    input_data_set_path: ./calibration_images/yolov12n-det
+    image_process_config:
+      source_image_format: BGR
+      target_image_format: RGB
+      mean:
+      - 0.0
+      - 0.0
+      - 0.0
+      scale:
+      - 0.00390625
+      - 0.00390625
+      - 0.00390625
+  size_limit: 50
+  accuracy_level: 1
+Backend:
+  net_batch_size: 1
+  partition:
+    partition_method: partition_greedy
+  emulation:
+    profiling_mode: 2

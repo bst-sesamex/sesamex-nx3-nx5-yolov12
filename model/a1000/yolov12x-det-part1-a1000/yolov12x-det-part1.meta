@@ -1,0 +1,114 @@
+{
+  "name": "yolov12x-det-part1",
+  "comp_version": "8.3.1-de1720ad",
+  "device": "A1000B0",
+  "meta_fmt_ver": 0.5,
+  "net_fw_commitid": "288cecf4",
+  "model_uid": 373723355,
+  "has_edp_gemm": "Y",
+  "dsp_op": "Y",
+  "net_batch_size": 1,
+  "in_tensors": {
+    "num": 1,
+    "tensor_0": {
+      "name": "rf_000_DMA_IN_000_ts",
+      "tensor_name": "images",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        1.0
+      ],
+      "ctype": "RGB888P",
+      "dorder": "WHD",
+      "dim_len": 4,
+      "dtype": "UINT8",
+      "Dim": {
+        "size": [
+          640,
+          640,
+          3,
+          1
+        ],
+        "pitch": [
+          640,
+          640,
+          3,
+          1
+        ]
+      }
+    }
+  },
+  "out_tensors": {
+    "num": 2,
+    "tensor_0": {
+      "name": "rf_262_ADD_003_ts",
+      "tensor_name": "p4",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        0.0625
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "DWH",
+      "dim_len": 4,
+      "dtype": "INT8",
+      "Dim": {
+        "size": [
+          768,
+          40,
+          40,
+          1
+        ],
+        "pitch": [
+          768,
+          40,
+          40,
+          1
+        ]
+      }
+    },
+    "tensor_1": {
+      "name": "rf_076_SILU_002_ts",
+      "tensor_name": "p3",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        0.125
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "DWH",
+      "dim_len": 4,
+      "dtype": "INT8",
+      "Dim": {
+        "size": [
+          768,
+          80,
+          80,
+          1
+        ],
+        "pitch": [
+          768,
+          80,
+          80,
+          1
+        ]
+      }
+    }
+  },
+  "activation": {
+    "size": 494108672
+  },
+  "weight": {
+    "size": 21282176
+  },
+  "task_num": 234,
+  "dag": {
+    "size": 9664
+  }
+}
