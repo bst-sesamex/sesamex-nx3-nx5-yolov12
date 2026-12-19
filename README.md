@@ -2,9 +2,9 @@ English | [简体中文](./README_cn.md)
 
 # YOLOv12
 
-Target platforms are NX-3 (Kalos board, A1000 chip) and NX-5 (Aura board, C1200 chip).
+Supported platforms: **NX-3000-D08-M** and **NX-5000-D16-M**.
 
-Attention-centric real-time object detection with YOLOv12 (n, s, m, l, x). The models are compiled with BSTNNX 8.3.1 for Black Sesame NX-3 (A1000) and NX-5 (C1200); this repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
+Attention-centric real-time object detection with YOLOv12 (n, s, m, l, x). The models are compiled with BSTNNX 8.3.1 for both platforms. This repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
 
 ## Overview
 
@@ -27,7 +27,7 @@ Training code is not part of this repository.
 
 ## Supported models
 
-| Model | Task | Input | Parts | NX-3 (A1000) equivalent FPS | NX-5 (C1200) equivalent FPS |
+| Model | Task | Input | Parts | NX-3000-D08-M (FPS) | NX-5000-D16-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `yolov12l-det` | Object detection | 1x3x640x640 | 3 | 4.04 ([1](benchmarks/a1000/yolov12l-det-part1-a1000/detect.md) + [2](benchmarks/a1000/yolov12l-det-part2-a1000/detect.md) + [3](benchmarks/a1000/yolov12l-det-part3-a1000/detect.md)) | 6.05 ([1](benchmarks/c1200/yolov12l-det-part1-c1200/detect.md) + [2](benchmarks/c1200/yolov12l-det-part2-c1200/detect.md) + [3](benchmarks/c1200/yolov12l-det-part3-c1200/detect.md)) |
 | `yolov12m-det` | Object detection | 1x3x640x640 | 2 | 7.13 ([1](benchmarks/a1000/yolov12m-det-part1-a1000/detect.md) + [2](benchmarks/a1000/yolov12m-det-part2-a1000/detect.md)) | 10.77 ([1](benchmarks/c1200/yolov12m-det-part1-c1200/detect.md) + [2](benchmarks/c1200/yolov12m-det-part2-c1200/detect.md)) |
@@ -39,7 +39,7 @@ Each package runs with random inputs and batch size 1. After one warm-up, a mono
 
 ## Accuracy
 
-| Model | Dataset | Metric | FP32 (ONNX Runtime) | NX-3 (A1000) INT8 | NX-5 (C1200) INT8 |
+| Model | Dataset | Metric | FP32 (ONNX Runtime) | NX-3000-D08-M (INT8) | NX-5000-D16-M (INT8) |
 |-|-|-|-:|-:|-:|
 | `yolov12l-det` | COCO val2017 (first 200 images) | box mAP50-95 | 0.557 | 0.512 | 0.514 |
 | `yolov12m-det` | COCO val2017 (first 200 images) | box mAP50-95 | 0.549 | 0.506 | 0.508 |
@@ -51,18 +51,18 @@ INT8 results are measured on the boards; the FP32 reference runs the float ONNX 
 
 ## Model packages
 
-| Chip | Model | Package directories (execution order) | Size | Config | Report |
+| Platform | Model | Package directories (execution order) | Size | Config | Report |
 |-|-|-|-:|-|-|
-| A1000 | `yolov12l-det` | `yolov12l-det-part1-a1000` → `yolov12l-det-part2-a1000` → `yolov12l-det-part3-a1000` | 30.6 MiB | [1](conversion/configs/a1000/yolov12l-det-part1-a1000/detect.yaml) [2](conversion/configs/a1000/yolov12l-det-part2-a1000/detect.yaml) [3](conversion/configs/a1000/yolov12l-det-part3-a1000/detect.yaml) | [1](benchmarks/a1000/yolov12l-det-part1-a1000/detect.md) [2](benchmarks/a1000/yolov12l-det-part2-a1000/detect.md) [3](benchmarks/a1000/yolov12l-det-part3-a1000/detect.md) |
-| C1200 | `yolov12l-det` | `yolov12l-det-part1-c1200` → `yolov12l-det-part2-c1200` → `yolov12l-det-part3-c1200` | 30.5 MiB | [1](conversion/configs/c1200/yolov12l-det-part1-c1200/detect.yaml) [2](conversion/configs/c1200/yolov12l-det-part2-c1200/detect.yaml) [3](conversion/configs/c1200/yolov12l-det-part3-c1200/detect.yaml) | [1](benchmarks/c1200/yolov12l-det-part1-c1200/detect.md) [2](benchmarks/c1200/yolov12l-det-part2-c1200/detect.md) [3](benchmarks/c1200/yolov12l-det-part3-c1200/detect.md) |
-| A1000 | `yolov12m-det` | `yolov12m-det-part1-a1000` → `yolov12m-det-part2-a1000` | 22.3 MiB | [1](conversion/configs/a1000/yolov12m-det-part1-a1000/detect.yaml) [2](conversion/configs/a1000/yolov12m-det-part2-a1000/detect.yaml) | [1](benchmarks/a1000/yolov12m-det-part1-a1000/detect.md) [2](benchmarks/a1000/yolov12m-det-part2-a1000/detect.md) |
-| C1200 | `yolov12m-det` | `yolov12m-det-part1-c1200` → `yolov12m-det-part2-c1200` | 22.1 MiB | [1](conversion/configs/c1200/yolov12m-det-part1-c1200/detect.yaml) [2](conversion/configs/c1200/yolov12m-det-part2-c1200/detect.yaml) | [1](benchmarks/c1200/yolov12m-det-part1-c1200/detect.md) [2](benchmarks/c1200/yolov12m-det-part2-c1200/detect.md) |
-| A1000 | `yolov12n-det` | `yolov12n-det-a1000` | 3.8 MiB | [1](conversion/configs/a1000/yolov12n-det-a1000/detect.yaml) | [1](benchmarks/a1000/yolov12n-det-a1000/detect.md) |
-| C1200 | `yolov12n-det` | `yolov12n-det-c1200` | 3.8 MiB | [1](conversion/configs/c1200/yolov12n-det-c1200/detect.yaml) | [1](benchmarks/c1200/yolov12n-det-c1200/detect.md) |
-| A1000 | `yolov12s-det` | `yolov12s-det-a1000` | 11.0 MiB | [1](conversion/configs/a1000/yolov12s-det-a1000/detect.yaml) | [1](benchmarks/a1000/yolov12s-det-a1000/detect.md) |
-| C1200 | `yolov12s-det` | `yolov12s-det-c1200` | 11.0 MiB | [1](conversion/configs/c1200/yolov12s-det-c1200/detect.yaml) | [1](benchmarks/c1200/yolov12s-det-c1200/detect.md) |
-| A1000 | `yolov12x-det` | `yolov12x-det-part1-a1000` → `yolov12x-det-part2-a1000` → `yolov12x-det-part3-a1000` | 63.7 MiB | [1](conversion/configs/a1000/yolov12x-det-part1-a1000/detect.yaml) [2](conversion/configs/a1000/yolov12x-det-part2-a1000/detect.yaml) [3](conversion/configs/a1000/yolov12x-det-part3-a1000/detect.yaml) | [1](benchmarks/a1000/yolov12x-det-part1-a1000/detect.md) [2](benchmarks/a1000/yolov12x-det-part2-a1000/detect.md) [3](benchmarks/a1000/yolov12x-det-part3-a1000/detect.md) |
-| C1200 | `yolov12x-det` | `yolov12x-det-part1-c1200` → `yolov12x-det-part2-c1200` → `yolov12x-det-part3-c1200` | 63.6 MiB | [1](conversion/configs/c1200/yolov12x-det-part1-c1200/detect.yaml) [2](conversion/configs/c1200/yolov12x-det-part2-c1200/detect.yaml) [3](conversion/configs/c1200/yolov12x-det-part3-c1200/detect.yaml) | [1](benchmarks/c1200/yolov12x-det-part1-c1200/detect.md) [2](benchmarks/c1200/yolov12x-det-part2-c1200/detect.md) [3](benchmarks/c1200/yolov12x-det-part3-c1200/detect.md) |
+| NX-3000-D08-M | `yolov12l-det` | `yolov12l-det-part1-a1000` → `yolov12l-det-part2-a1000` → `yolov12l-det-part3-a1000` | 30.6 MiB | [1](conversion/configs/a1000/yolov12l-det-part1-a1000/detect.yaml) [2](conversion/configs/a1000/yolov12l-det-part2-a1000/detect.yaml) [3](conversion/configs/a1000/yolov12l-det-part3-a1000/detect.yaml) | [1](benchmarks/a1000/yolov12l-det-part1-a1000/detect.md) [2](benchmarks/a1000/yolov12l-det-part2-a1000/detect.md) [3](benchmarks/a1000/yolov12l-det-part3-a1000/detect.md) |
+| NX-5000-D16-M | `yolov12l-det` | `yolov12l-det-part1-c1200` → `yolov12l-det-part2-c1200` → `yolov12l-det-part3-c1200` | 30.5 MiB | [1](conversion/configs/c1200/yolov12l-det-part1-c1200/detect.yaml) [2](conversion/configs/c1200/yolov12l-det-part2-c1200/detect.yaml) [3](conversion/configs/c1200/yolov12l-det-part3-c1200/detect.yaml) | [1](benchmarks/c1200/yolov12l-det-part1-c1200/detect.md) [2](benchmarks/c1200/yolov12l-det-part2-c1200/detect.md) [3](benchmarks/c1200/yolov12l-det-part3-c1200/detect.md) |
+| NX-3000-D08-M | `yolov12m-det` | `yolov12m-det-part1-a1000` → `yolov12m-det-part2-a1000` | 22.3 MiB | [1](conversion/configs/a1000/yolov12m-det-part1-a1000/detect.yaml) [2](conversion/configs/a1000/yolov12m-det-part2-a1000/detect.yaml) | [1](benchmarks/a1000/yolov12m-det-part1-a1000/detect.md) [2](benchmarks/a1000/yolov12m-det-part2-a1000/detect.md) |
+| NX-5000-D16-M | `yolov12m-det` | `yolov12m-det-part1-c1200` → `yolov12m-det-part2-c1200` | 22.1 MiB | [1](conversion/configs/c1200/yolov12m-det-part1-c1200/detect.yaml) [2](conversion/configs/c1200/yolov12m-det-part2-c1200/detect.yaml) | [1](benchmarks/c1200/yolov12m-det-part1-c1200/detect.md) [2](benchmarks/c1200/yolov12m-det-part2-c1200/detect.md) |
+| NX-3000-D08-M | `yolov12n-det` | `yolov12n-det-a1000` | 3.8 MiB | [1](conversion/configs/a1000/yolov12n-det-a1000/detect.yaml) | [1](benchmarks/a1000/yolov12n-det-a1000/detect.md) |
+| NX-5000-D16-M | `yolov12n-det` | `yolov12n-det-c1200` | 3.8 MiB | [1](conversion/configs/c1200/yolov12n-det-c1200/detect.yaml) | [1](benchmarks/c1200/yolov12n-det-c1200/detect.md) |
+| NX-3000-D08-M | `yolov12s-det` | `yolov12s-det-a1000` | 11.0 MiB | [1](conversion/configs/a1000/yolov12s-det-a1000/detect.yaml) | [1](benchmarks/a1000/yolov12s-det-a1000/detect.md) |
+| NX-5000-D16-M | `yolov12s-det` | `yolov12s-det-c1200` | 11.0 MiB | [1](conversion/configs/c1200/yolov12s-det-c1200/detect.yaml) | [1](benchmarks/c1200/yolov12s-det-c1200/detect.md) |
+| NX-3000-D08-M | `yolov12x-det` | `yolov12x-det-part1-a1000` → `yolov12x-det-part2-a1000` → `yolov12x-det-part3-a1000` | 63.7 MiB | [1](conversion/configs/a1000/yolov12x-det-part1-a1000/detect.yaml) [2](conversion/configs/a1000/yolov12x-det-part2-a1000/detect.yaml) [3](conversion/configs/a1000/yolov12x-det-part3-a1000/detect.yaml) | [1](benchmarks/a1000/yolov12x-det-part1-a1000/detect.md) [2](benchmarks/a1000/yolov12x-det-part2-a1000/detect.md) [3](benchmarks/a1000/yolov12x-det-part3-a1000/detect.md) |
+| NX-5000-D16-M | `yolov12x-det` | `yolov12x-det-part1-c1200` → `yolov12x-det-part2-c1200` → `yolov12x-det-part3-c1200` | 63.6 MiB | [1](conversion/configs/c1200/yolov12x-det-part1-c1200/detect.yaml) [2](conversion/configs/c1200/yolov12x-det-part2-c1200/detect.yaml) [3](conversion/configs/c1200/yolov12x-det-part3-c1200/detect.yaml) | [1](benchmarks/c1200/yolov12x-det-part1-c1200/detect.md) [2](benchmarks/c1200/yolov12x-det-part2-c1200/detect.md) [3](benchmarks/c1200/yolov12x-det-part3-c1200/detect.md) |
 
 The model packages are stored in this repository under `model/<chip>/<package>/` and can be used on the board right after cloning. Run `sh tools/verify.sh --chip <chip> <model>` to check every file against the SHA256 in `manifest.yaml`.
 
@@ -94,7 +94,7 @@ sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
 ```bash
-# On the board, from the repository root (use --chip a1000 on NX-3)
+# On the board, from the repository root (use --chip a1000 on NX-3000-D08-M)
 python3 tools/zoo.py list
 sh tools/verify.sh --chip c1200 yolov12l-det
 sh tools/run.sh yolov12l-det --chip c1200
